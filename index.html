@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090D16" />
+  <meta name="description" content="ARENA 360° FOOTBALL (GOALVERSE PRO) — Jonli o'yinlar, chuqur statistika, Kuboklar muzeyi, Oltin To'p arxivi (1956–2025), 4K Gollar va AI Futbol Eksperti." />
+  <title>ARENA 360° FOOTBALL | GOALVERSE PRO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Background Glows -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-green"></div>
+    <div class="glow glow-blue"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Top Sticky Glass Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#live" class="brand" data-route="live" aria-label="ARENA 360° FOOTBALL Bosh sahifa">
+        <div class="brand-logo">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" stroke="url(#brandGrad)" stroke-width="2.5"/>
+            <polygon points="20,9 29,15.5 25.5,26 14.5,26 11,15.5" stroke="#00FF87" stroke-width="1.8" fill="rgba(0,255,135,0.12)"/>
+            <circle cx="20" cy="18.5" r="3.2" fill="#00D4FF"/>
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="40" y2="40">
+                <stop offset="0%" stop-color="#00FF87"/>
+                <stop offset="100%" stop-color="#00D4FF"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">ARENA <span class="accent-green">360°</span></span>
+          <span class="brand-sub">GOALVERSE PRO</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Asosiy menyu">
+        <button class="nav-btn active" data-route="live">
+          <span class="live-dot-sm"></span>
+          <span>Jonli Natijalar</span>
+        </button>
+        <button class="nav-btn" data-route="trophies">
+          <span class="nav-icon">🏆</span>
+          <span>Kuboklar Muzeyi</span>
+        </button>
+        <button class="nav-btn" data-route="ballondor">
+          <span class="nav-icon">✨</span>
+          <span>Oltin To'p</span>
+        </button>
+        <button class="nav-btn" data-route="videos">
+          <span class="nav-icon">🎬</span>
+          <span>4K Gollar</span>
+        </button>
+        <button class="nav-btn" data-route="ai">
+          <span class="nav-icon">🤖</span>
+          <span>AI Ekspert</span>
+        </button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-icon-glass" id="open-ai-settings-top" title="AI API Sozlamalari" aria-label="AI Sozlamalari">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Menyuni ochish">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Score Ticker Bar -->
+  <div class="ticker-bar" aria-label="Tezkor yangiliklar va hisoblar">
+    <div class="ticker-badge">LIVE PULSE</div>
+    <div class="ticker-track" id="ticker-track"></div>
+  </div>
+
+  <!-- Main SPA View Container -->
+  <main class="main-content container">
+
+    <!-- ==================== 1. LIVE SCORES & MATCH CENTER ==================== -->
+    <section class="spa-section active" id="section-live" data-section="live">
+      <div class="hero-banner glass-card">
+        <div class="hero-copy">
+          <div class="hero-pill">
+            <span class="pulse-dot"></span>
+            <span>REAL-TIME MATCH CENTER • 2026 EDITION</span>
+          </div>
+          <h1>Futbol Olami <span class="gradient-text">360° Ko'rinishda</span></h1>
+          <p>Top-5 Yevropa ligalari, UEFA Chempionlar Ligasi, Jahon Chempionati va O'zbekiston Superligasi o'yinlari, chuqur xG tahlili, taktik sxemalar va 4K gollar.</p>
+          <div class="hero-stats-row" id="hero-kpis"></div>
+        </div>
+        <div class="hero-featured" id="featured-match-card"></div>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="controls-bar glass-card">
+        <div class="filter-pills" id="league-filters" role="tablist" aria-label="Ligalar filtri"></div>
+        <div class="controls-right">
+          <div class="status-pills" id="status-filters">
+            <button class="status-pill active" data-status="ALL">Hammasi</button>
+            <button class="status-pill" data-status="LIVE"><span class="pulse-dot-xs"></span>LIVE</button>
+            <button class="status-pill" data-status="FT">Tugagan (FT)</button>
+            <button class="status-pill" data-status="HT">Tanaffus (HT)</button>
+          </div>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="match-search" placeholder="Jamoa yoki liga qidirish..." aria-label="O'yinlarni qidirish" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Matches Grid -->
+      <div class="matches-grid" id="matches-grid"></div>
+    </section>
+
+    <!-- ==================== 2. KUBOKLAR MUZEYI ==================== -->
+    <section class="spa-section" id="section-trophies" data-section="trophies">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">HALL OF CHAMPIONS</span>
+          <h2>Kuboklar Muzeyi &amp; Turnirlar Ensiklopediyasi</h2>
+          <p>Jahon futbolidagi eng nufuzli sovrinlar tarixi, vazni, materiali, rekordchilari va barcha yillar kesimidagi g'oliblar arxivi.</p>
+        </div>
+        <div class="section-controls">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="trophy-search" placeholder="Kubok, klub yoki yil..." aria-label="Kuboklarni qidirish" />
+          </div>
+          <select id="trophy-year-filter" class="glass-select" aria-label="Yil bo'yicha filtr">
+            <option value="ALL">Barcha yillar</option>
+            <option value="2020s">2020–2026</option>
+            <option value="2010s">2010–2019</option>
+            <option value="2000s">2000–2009</option>
+            <option value="1990s">1990–1999</option>
+            <option value="classic">1990-yilgacha</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-pills mb-24" id="trophy-category-filters">
+        <button class="filter-pill active" data-tcat="ALL">Barcha Sovrinlar</button>
+        <button class="filter-pill" data-tcat="international">Terma Jamoalar</button>
+        <button class="filter-pill" data-tcat="club">Klub Turnirlari</button>
+        <button class="filter-pill" data-tcat="individual">Shaxsiy Sovrinlar</button>
+      </div>
+
+      <div class="trophies-grid" id="trophies-grid"></div>
+    </section>
+
+    <!-- ==================== 3. OLTIN TO'P ARXIVI ==================== -->
+    <section class="spa-section" id="section-ballondor" data-section="ballondor">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">1956 – PRESENT • GOLDEN BALL ARCHIVE</span>
+          <h2>Oltin To'p (Ballon d'Or) To'liq Arxivi</h2>
+          <p>1956-yilda Stanley Matthews'dan boshlab zamonaviy superyulduzlargacha barcha g'oliblar, mavsum statistikasi va rekordlar paneli.</p>
+        </div>
+      </div>
+
+      <!-- Records Dashboard -->
+      <div class="bd-records-grid" id="bd-records-grid"></div>
+
+      <!-- Filters -->
+      <div class="controls-bar glass-card mt-24">
+        <div class="filter-pills" id="bd-decade-filters">
+          <button class="filter-pill active" data-decade="ALL">Barchasi (1956–2025)</button>
+          <button class="filter-pill" data-decade="2020s">2020-yillar</button>
+          <button class="filter-pill" data-decade="2010s">2010-yillar</button>
+          <button class="filter-pill" data-decade="2000s">2000-yillar</button>
+          <button class="filter-pill" data-decade="1990s">1990-yillar</button>
+          <button class="filter-pill" data-decade="1980s">1980-yillar</button>
+          <button class="filter-pill" data-decade="1970s">1970-yillar</button>
+          <button class="filter-pill" data-decade="1950-60s">1956–1969</button>
+        </div>
+        <div class="controls-right">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="bd-search" placeholder="Futbolchi, klub, davlat..." aria-label="Oltin To'p qidiruvi" />
+          </div>
+          <select id="bd-sort" class="glass-select" aria-label="Saralash">
+            <option value="desc">Yangi → Eski</option>
+            <option value="asc">Eski → Yangi (1956+)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="ballondor-grid" id="ballondor-grid"></div>
+    </section>
+
+    <!-- ==================== 4. 4K GOLLAR VA VIDEO HIGHLIGHTS HUB ==================== -->
+    <section class="spa-section" id="section-videos" data-section="videos">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">ULTRA HD CINEMA HUB</span>
+          <h2>4K Gollar &amp; Rasmiy Highlights</h2>
+          <p>Futbol tarixidagi afsonaviy g'alabalar, so'nggi El Clasico, Chempionlar Ligasi va Jahon Chempionati sharhlari Kinoteatr rejimida.</p>
+        </div>
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="video-search" placeholder="Video yoki gol qidirish..." aria-label="Videolarni qidirish" />
+        </div>
+      </div>
+
+      <div class="filter-pills mb-24" id="video-category-filters">
+        <button class="filter-pill active" data-vcat="ALL">Barcha Videolar</button>
+        <button class="filter-pill" data-vcat="UCL">Chempionlar Ligasi</button>
+        <button class="filter-pill" data-vcat="World Cup">Jahon Chempionati</button>
+        <button class="filter-pill" data-vcat="Top Leagues">Top-5 Ligalar</button>
+        <button class="filter-pill" data-vcat="Uzbekistan">O'zbekiston</button>
+        <button class="filter-pill" data-vcat="Legends">Afsonaviy Gollar</button>
+      </div>
+
+      <div class="videos-grid" id="videos-grid"></div>
+    </section>
+
+    <!-- ==================== 5. AI FUTBOL EKSPERTI STUDIO ==================== -->
+    <section class="spa-section" id="section-ai" data-section="ai">
+      <div class="ai-studio-layout">
+        <!-- Left Sidebar Info & Quick Topics -->
+        <aside class="ai-sidebar glass-card">
+          <div class="ai-badge-header">
+            <div class="ai-avatar-pulse">
+              <span>🤖</span>
+            </div>
+            <div>
+              <h3>ARENA AI Analyst</h3>
+              <span class="ai-mode-pill" id="ai-studio-mode-badge">Lokal Bilimlar Bazasi • Tayyor</span>
+            </div>
+          </div>
+
+          <p class="ai-sidebar-desc">
+            Gibrid arxitektura: API kalitsiz ham 100+ futbolchi, klub, taktika, qoida va rekordlarni tahlil qiladi. OpenAI yoki Gemini API kaliti ulansa — jonli LLM rejimiga o'tadi.
+          </p>
+
+          <div class="ai-sidebar-section">
+            <h4>Tezkor Mavzular</h4>
+            <div class="prompt-chips" id="studio-prompt-chips"></div>
+          </div>
+
+          <div class="ai-sidebar-section">
+            <h4>Bilim Qamrovi</h4>
+            <ul class="ai-capabilities-list">
+              <li>⚽ Taktikalar: Tiki-taka, Gegenpressing, Catenaccio</li>
+              <li>📏 Qoidalar: VAR, Ofsayd, Penalti, FFP</li>
+              <li>👑 100+ Afsonalar &amp; Zamonaviy yulduzlar</li>
+              <li>🇺🇿 O'zbekiston terma jamoasi &amp; Superliga</li>
+              <li>📊 Oltin To'p &amp; Jahon Chempionati tarixi</li>
+            </ul>
+          </div>
+
+          <div class="ai-sidebar-actions">
+            <button class="btn-secondary-glass w-full" id="open-ai-settings-studio">⚙️ API Kalit Sozlamalari</button>
+            <button class="btn-ghost w-full" id="clear-ai-chat-studio">🗑️ Suhbatni tozalash</button>
+          </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <div class="ai-chat-panel glass-card">
+          <div class="ai-chat-header">
+            <div>
+              <h3>AI Futbol Ekspert Studiyasi</h3>
+              <span class="text-muted">Istalgan futbol savolingizni o'zbek, rus yoki ingliz tilida yozing</span>
+            </div>
+            <span class="badge-neon">24/7 PRO ANALYST</span>
+          </div>
+
+          <div class="ai-messages" id="ai-studio-messages" aria-live="polite"></div>
+
+          <form class="ai-input-bar" id="ai-studio-form">
+            <input type="text" id="ai-studio-input" placeholder="Masalan: Messi va Ronaldo statistikasini taqqosla..." autocomplete="off" />
+            <button type="submit" class="btn-primary-neon">
+              <span>Yuborish</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FLOATING AI WIDGET ==================== -->
+  <button class="ai-fab" id="ai-fab" aria-label="AI Futbol Ekspertini ochish" title="AI Futbol Eksperti">
+    <span class="ai-fab-ring"></span>
+    <span class="ai-fab-icon">🤖</span>
+    <span class="ai-fab-label">AI Ekspert</span>
+  </button>
+
+  <div class="ai-drawer glass-card" id="ai-drawer" aria-hidden="true">
+    <div class="ai-drawer-header">
+      <div class="ai-drawer-title">
+        <span class="pulse-dot"></span>
+        <div>
+          <strong>ARENA AI Ekspert</strong>
+          <small id="ai-drawer-mode-badge">Lokal Engine Faol</small>
+        </div>
+      </div>
+      <div class="ai-drawer-btns">
+        <button class="icon-btn-sm" id="ai-drawer-expand" title="AI Studiyaga o'tish" aria-label="Kengaytirish">⛶</button>
+        <button class="icon-btn-sm" id="ai-drawer-settings" title="API Sozlamalari" aria-label="Sozlamalar">⚙️</button>
+        <button class="icon-btn-sm" id="ai-drawer-close" title="Yopish" aria-label="Yopish">✕</button>
+      </div>
+    </div>
+
+    <div class="ai-drawer-chips" id="drawer-prompt-chips"></div>
+    <div class="ai-messages compact" id="ai-drawer-messages"></div>
+
+    <form class="ai-input-bar compact" id="ai-drawer-form">
+      <input type="text" id="ai-drawer-input" placeholder="Futbol haqida savol bering..." autocomplete="off" />
+      <button type="submit" class="btn-primary-neon btn-sm" aria-label="Yuborish">➤</button>
+    </form>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Match Center Modal -->
+  <div class="modal-backdrop" id="match-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog modal-xl glass-card">
+      <button class="modal-close" data-close-modal="match-modal" aria-label="Yopish">✕</button>
+      <div id="match-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Trophy Encyclopedia Modal -->
+  <div class="modal-backdrop" id="trophy-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog modal-lg glass-card">
+      <button class="modal-close" data-close-modal="trophy-modal" aria-label="Yopish">✕</button>
+      <div id="trophy-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Ballon d'Or Player Modal -->
+  <div class="modal-backdrop" id="ballondor-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog modal-md glass-card">
+      <button class="modal-close" data-close-modal="ballondor-modal" aria-label="Yopish">✕</button>
+      <div id="ballondor-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Theater Mode Video Player Modal -->
+  <div class="modal-backdrop theater" id="video-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog modal-theater glass-card">
+      <button class="modal-close" data-close-modal="video-modal" aria-label="Yopish">✕</button>
+      <div id="video-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- AI API Settings Modal -->
+  <div class="modal-backdrop" id="ai-settings-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog modal-sm glass-card">
+      <button class="modal-close" data-close-modal="ai-settings-modal" aria-label="Yopish">✕</button>
+      <div class="modal-head">
+        <h3>⚙️ AI Ekspert Sozlamalari</h3>
+        <p class="text-muted">API kalit kiritilmasa ham lokal futbol bilimlar bazasi 100% ishlaydi. Kalit faqat sizning brauzeringizdagi <code>localStorage</code> da saqlanadi.</p>
+      </div>
+      <form id="ai-settings-form" class="settings-form">
+        <label class="form-label">
+          <span>AI Provayder</span>
+          <select id="ai-provider-select" class="glass-select w-full">
+            <option value="local">Lokal Futbol Bilimlar Bazasi (Bepul / Offline)</option>
+            <option value="gemini">Google Gemini API (Jonli LLM)</option>
+            <option value="openai">OpenAI GPT API (Jonli LLM)</option>
+          </select>
+        </label>
+        <label class="form-label" id="api-key-group">
+          <span>API Kalit (API Key)</span>
+          <input type="password" id="ai-api-key-input" class="glass-input" placeholder="AIza... yoki sk-..." autocomplete="off" />
+        </label>
+        <div class="settings-actions">
+          <button type="submit" class="btn-primary-neon">Saqlash</button>
+          <button type="button" class="btn-ghost" id="ai-reset-key-btn">Kalitni o'chirish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-title">ARENA <span class="accent-green">360°</span> FOOTBALL</span>
+        <p>GOALVERSE PRO — HTML5, CSS3 &amp; Vanilla JS asosida qurilgan premium futbol portali. GitHub Pages, Netlify va Vercel uchun 100% tayyor.</p>
+      </div>
+      <div class="footer-links">
+        <button class="footer-link" data-route="live">Jonli Natijalar</button>
+        <button class="footer-link" data-route="trophies">Kuboklar Muzeyi</button>
+        <button class="footer-link" data-route="ballondor">Oltin To'p</button>
+        <button class="footer-link" data-route="videos">4K Gollar</button>
+        <button class="footer-link" data-route="ai">AI Ekspert</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
